@@ -35,9 +35,9 @@ import kotlin.math.abs
 import kotlin.random.Random
 
 private const val DURATION_SECONDS = 90
-private const val STOP_SIGNAL_PROBABILITY = 0.25
+private const val STOP_SIGNAL_PROBABILITY = 0.35
 private const val FREEZE_WINDOW_MS = 1100L
-private const val SPAWN_INTERVAL_MS = 1400L
+private const val SPAWN_INTERVAL_MS = 850L
 
 private enum class SignalKind { CYAN_LEFT, AMBER_RIGHT, STOP }
 

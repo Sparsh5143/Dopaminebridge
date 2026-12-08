@@ -38,9 +38,9 @@ private val GRID_FREQUENCIES = doubleArrayOf(
     587.33, 659.25, 783.99
 )
 private const val DURATION_SECONDS = 90
-private const val LOOKBACK = 2
-private const val MIN_INTERVAL_MS = 1400L
-private const val MAX_INTERVAL_MS = 2800L
+private const val LOOKBACK = 3
+private const val MIN_INTERVAL_MS = 1000L
+private const val MAX_INTERVAL_MS = 1800L
 private const val ROLLING_WINDOW = 4
 
 @Composable
@@ -53,7 +53,7 @@ fun EchoGridScreen(viewModel: DopamineViewModel, onComplete: () -> Unit) {
     var feedback by remember { mutableStateOf<Boolean?>(null) }
     var score by remember { mutableIntStateOf(0) }
     var elapsedSeconds by remember { mutableIntStateOf(0) }
-    var beatIntervalMs by remember { mutableIntStateOf(2000) }
+    var beatIntervalMs by remember { mutableIntStateOf(1500) }
     var finished by remember { mutableStateOf(false) }
     val recentResults = remember { mutableStateOf(listOf<Boolean>()) }
     var canAnswer by remember { mutableStateOf(false) }
@@ -77,7 +77,7 @@ fun EchoGridScreen(viewModel: DopamineViewModel, onComplete: () -> Unit) {
             if (window.size >= ROLLING_WINDOW) {
                 val accuracy = window.count { it }.toFloat() / window.size
                 beatIntervalMs = when {
-                    accuracy > 0.85f -> (beatIntervalMs - 150).coerceAtLeast(MIN_INTERVAL_MS.toInt())
+                    accuracy > 0.85f -> (beatIntervalMs - 200).coerceAtLeast(MIN_INTERVAL_MS.toInt())
                     accuracy < 0.5f -> (beatIntervalMs + 150).coerceAtMost(MAX_INTERVAL_MS.toInt())
                     else -> beatIntervalMs
                 }
@@ -97,7 +97,7 @@ fun EchoGridScreen(viewModel: DopamineViewModel, onComplete: () -> Unit) {
     ) {
         Text("Echo Grid", style = MaterialTheme.typography.headlineMedium, color = palette.primaryBright)
         Text(
-            "Tap the tile from 2 steps ago  ·  Score: $score  ·  ${DURATION_SECONDS - elapsedSeconds}s",
+            "Tap the tile from $LOOKBACK steps ago  ·  Score: $score  ·  ${DURATION_SECONDS - elapsedSeconds}s",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
         )

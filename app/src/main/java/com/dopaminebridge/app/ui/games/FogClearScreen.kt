@@ -38,8 +38,8 @@ import kotlin.random.Random
 
 private const val GRID_COLS = 24
 private const val GRID_ROWS = 40
-private const val DURATION_SECONDS = 60
-private const val CLEAR_THRESHOLD = 0.85f
+private const val DURATION_SECONDS = 45
+private const val CLEAR_THRESHOLD = 0.92f
 
 private class DustMote(var x: Float, var y: Float, var speed: Float, var radius: Float, var alpha: Float)
 
