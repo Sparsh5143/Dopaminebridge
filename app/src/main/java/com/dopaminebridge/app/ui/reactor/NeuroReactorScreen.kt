@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.dopaminebridge.app.sensory.AudioProfile
@@ -180,7 +181,7 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectTa
     viewModel: DopamineViewModel,
     onResult: (Boolean) -> Unit
 ) {
-    androidx.compose.foundation.gestures.detectTapGestures {
+    detectTapGestures {
         viewModel.spendCoreForReactorPulse(onResult)
     }
 }
